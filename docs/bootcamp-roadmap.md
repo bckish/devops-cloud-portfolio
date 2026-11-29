@@ -124,3 +124,18 @@ Seven phase-five PRs were merged. Six more repository improvements have been ver
 | [K8sGPT and Ollama](https://github.com/bckish/k8sgpt-ollama-cluster-triage) | Actual local CLI detected one synthetic scheduling fault; local model produced an explanation. | Quality evaluation, restricted production identity and real telemetry; no automated remediation. |
 
 Further priorities: integrated FinTech transaction/outbox, managed Valkey and MSK designs, observability against application metrics, HPA/chaos experiments, model serving rollout, and remaining environment/IaC variants. No paid cloud services were provisioned and no claim of all 65 exercises is made.
+
+## Phase seven — 29 November 2026
+
+Seven phase-six PRs were merged. Six further repository improvements were locally verified:
+
+| Project | Verified evidence | Remaining boundary |
+| --- | --- | --- |
+| [Kafka transaction outbox](https://github.com/bckish/kafka-cluster-infrastructure) | Atomic business/outbox write; simulated acknowledgment-before-mark interruption produced four deliveries and two unique ledger rows. | Actual checkout API integration, multi-relay coordination and dead-letter handling. |
+| [Managed Valkey/MSK](https://github.com/bckish/terraform-aws-three-tier) | Ten AWS mock tests including default-off private encrypted IAM/TLS services. | Actual AWS plans, workload IAM and service connectivity. |
+| [HPA](https://github.com/bckish/aws-finops-automation) | Real Metrics Server and CPU-driven HPA scaled one to three Ready replicas and back. | Real workload profile and production thresholds. |
+| [KServe rollout](https://github.com/bckish/Fundamentals-of-MLOps) | Actual candidate image served a different model score; rollback restored the original HTTP response. | Traffic splitting, registry-linked promotion and production data. |
+| [Prometheus](https://github.com/bckish/go-eks-github-actions-helm) | Go race tests, real scrape and synthetic alert fired; raw route paths excluded. | Production SLOs, distributed metrics and alert routing. |
+| [Pod resilience](https://github.com/bckish/kubernetes-blue-green-delivery) | Deleted one disposable active pod; replacement became Ready and 45/45 sampled requests stayed blue. | Wider failure cases and continuous availability measurement. |
+
+Remaining priorities include environment-specific compute and load balancing designs, MongoDB Atlas/EFS/managed service variants, cross-project FinTech integration and real telemetry validation. The 65-exercise roadmap records verified milestones, not a claim of full completion or production outcomes.
