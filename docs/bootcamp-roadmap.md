@@ -109,3 +109,18 @@ Seven phase-four PRs were merged. Six more repository improvements have been loc
 | [Karpenter](https://github.com/bckish/terraform-eks-platform) | Official CRD server dry-run admitted bounded private synthetic fixtures and rejected invalid disruption policy; no objects persisted. | Actual controller, capacity scheduling, IAM and EC2 provisioning. |
 
 Remaining high-priority areas include KServe, AIOps inference/evaluation, production-like autoscaling simulation, managed data/IaC variants and integration of the independent labs. This roadmap is an evidence log, not proof that all 65 exercises are complete.
+
+## Phase six — 29 November 2026
+
+Seven phase-five PRs were merged. Six more repository improvements have been verified locally:
+
+| Project | Verified evidence | Remaining boundary |
+| --- | --- | --- |
+| [KServe and drift](https://github.com/bckish/Fundamentals-of-MLOps) | Actual KServe controller reconciled InferenceService to Ready; V1 batch inference passed; six model and drift tests passed. | Live drift telemetry, model rollout through KServe and production governance. |
+| [Managed MySQL IaC](https://github.com/bckish/terraform-aws-three-tier) | Seven mocked tests including optional private encrypted multi-AZ RDS, managed credentials and TLS parameter. | Real AWS plan, service compatibility and failover. |
+| [Karpenter capacity](https://github.com/bckish/terraform-eks-platform) | Three offline placement/limit tests; four synthetic workloads on three fictional nodes, one oversized pending. | Actual scheduling and node provisioning. |
+| [Kafka event processing](https://github.com/bckish/kafka-cluster-infrastructure) | Real producer/consumer, idempotent SQLite projection, conflict rejection, replay and committed-offset continuation. | Integrated transaction/outbox and production error handling. |
+| [MySQL and Valkey](https://github.com/bckish/database-migration-cicd) | Real local SQL migrations, authenticated cache invalidation and expiry, durable database status. | Managed data services, TLS and HA. |
+| [K8sGPT and Ollama](https://github.com/bckish/k8sgpt-ollama-cluster-triage) | Actual local CLI detected one synthetic scheduling fault; local model produced an explanation. | Quality evaluation, restricted production identity and real telemetry; no automated remediation. |
+
+Further priorities: integrated FinTech transaction/outbox, managed Valkey and MSK designs, observability against application metrics, HPA/chaos experiments, model serving rollout, and remaining environment/IaC variants. No paid cloud services were provisioned and no claim of all 65 exercises is made.
