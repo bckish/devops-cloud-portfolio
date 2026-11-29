@@ -64,3 +64,18 @@ The ranges collectively cover exercises 1–65; candidate repositories are not e
 | MLOps | Synthetic model artifact, reproducible held-out evaluation, local inference and telemetry. | DVC, MLflow, KServe, model rollout, drift metrics and proper operational validation. |
 
 The first eight portfolio PRs were merged on 26 November 2026; follow-up implementations are proposed separately for review. This tracker records evidence milestones, not completion of all 65 exercises or production outcomes.
+
+## Implementation progress — 29 November 2026
+
+The next six portfolio PRs were merged and their major local verification checks repeated. Six further implementation changes are proposed for review:
+
+| Project | Verified local result | Remaining boundary |
+| --- | --- | --- |
+| [FinTech checkout](https://github.com/bckish/devsecops-eks-jenkins-argocd) | React/TypeScript production build, audited dependencies, browser checkout, Compose and five Ready Kubernetes deployments; cache headers verified. | Actual CDN, Jenkins, durable payment and ledger. |
+| [Kafka](https://github.com/bckish/kafka-cluster-infrastructure) | KRaft broker produced and consumed two synthetic events; both persisted after restart. | Multi-broker HA, app integration and managed MSK. |
+| [Disaster recovery](https://github.com/bckish/aws-disaster-recovery-backup-automation) | AWS provider mock passed; real local PostgreSQL restore matched record count and content digest. | Cloud recovery and approved RTO/RPO measurement. |
+| [Helm publishing](https://github.com/bckish/helm-chart-publishing) | Two charts linted, rendered, packaged, retrieved from a temporary local HTTP index and byte-compared. | Public registry or publishing automation. |
+| [MLOps](https://github.com/bckish/Fundamentals-of-MLOps) | DVC push/pull and MLflow tracking verified identical synthetic model artifacts. | Registry promotion, serving rollout, drift and real data governance. |
+| [Zero trust](https://github.com/bckish/eks-rbac-least-privilege) | Calico allowed expected pod traffic and denied unrelated pod traffic; RBAC and restricted admission repeated. | Workload identity and production networking. |
+
+Next priorities include progressive delivery, secret management, recovery of Kubernetes application state, telemetry integrations and further mocked infrastructure modules. No paid cloud deployment or production performance claim is part of this phase.
