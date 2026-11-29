@@ -94,3 +94,18 @@ Seven phase-three PRs were merged successfully. Six further independent improvem
 | [Alloy/Loki](https://github.com/bckish/elk-log-aggregation-pipeline) | Two structured synthetic log events queried; error label filter returned only the intended event. | Grafana dashboards, OpenSearch and real telemetry integration. |
 
 Next: KServe and model promotion, Karpenter and additional cost-safe infrastructure mocks, persistent volume recovery, AIOps evaluation, and integrated observability. These are still open exercises, not production or certification claims.
+
+## Phase five — 29 November 2026
+
+Seven phase-four PRs were merged. Six more repository improvements have been locally verified for review:
+
+| Project | Verified evidence | Remaining boundary |
+| --- | --- | --- |
+| [MLflow registry](https://github.com/bckish/Fundamentals-of-MLOps) | Quality gate rejected an untrained control, promoted a seeded candidate and restored the original inference response after rollback. | KServe deployment and drift monitoring. |
+| [Velero](https://github.com/bckish/aws-disaster-recovery-backup-automation) | File-system backup and restored synthetic file digest matched on a distinct local PV; resource restore repeated. | Live database consistency, cloud snapshots and cross-cluster durability. |
+| [Jenkins](https://github.com/bckish/devsecops-eks-jenkins-argocd) | Cold recovery preserved authenticated account, build #1 and identical archived frontend artifact on a distinct Docker volume. | Encrypted off-site backup and production RTO. |
+| [Observability](https://github.com/bckish/elk-log-aggregation-pipeline) | Grafana provisioned dashboard and Loki query returned one error; OpenSearch indexed three synthetic events and exact level counts. | Real telemetry and secured production deployment. |
+| [FinOps](https://github.com/bckish/aws-finops-automation) | Seven strict tests passed with decimal aggregation across pages, periods, and synthetic credits; live AWS workflow disabled by default. | Live approved billing integration and measured savings. |
+| [Karpenter](https://github.com/bckish/terraform-eks-platform) | Official CRD server dry-run admitted bounded private synthetic fixtures and rejected invalid disruption policy; no objects persisted. | Actual controller, capacity scheduling, IAM and EC2 provisioning. |
+
+Remaining high-priority areas include KServe, AIOps inference/evaluation, production-like autoscaling simulation, managed data/IaC variants and integration of the independent labs. This roadmap is an evidence log, not proof that all 65 exercises are complete.
