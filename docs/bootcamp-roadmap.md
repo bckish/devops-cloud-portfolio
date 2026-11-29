@@ -79,3 +79,18 @@ The next six portfolio PRs were merged and their major local verification checks
 | [Zero trust](https://github.com/bckish/eks-rbac-least-privilege) | Calico allowed expected pod traffic and denied unrelated pod traffic; RBAC and restricted admission repeated. | Workload identity and production networking. |
 
 Next priorities include progressive delivery, secret management, recovery of Kubernetes application state, telemetry integrations and further mocked infrastructure modules. No paid cloud deployment or production performance claim is part of this phase.
+
+## Further implementation progress — 29 November 2026
+
+Seven phase-three PRs were merged successfully. Six further independent improvements have been locally verified for review:
+
+| Project | Verified evidence | Remaining boundary |
+| --- | --- | --- |
+| [Argo Rollouts](https://github.com/bckish/kubernetes-blue-green-delivery) | Actual controller, active/preview responses, manual promotion and reversal; prior active version retained while preview was paused. | Continuous traffic measurement and automated analysis gates. |
+| [Vault](https://github.com/bckish/eks-rbac-least-privilege) | Local synthetic read/write policy checks, rotation and token revocation. | Production storage, TLS and workload identities. |
+| [Velero](https://github.com/bckish/aws-disaster-recovery-backup-automation) | Local MinIO backup and isolated namespace restore completed; recreated deployment returned identical HTTP content. | Persistent-volume recovery, cloud snapshots and measured disaster RTO/RPO. |
+| [CloudFront module](https://github.com/bckish/terraform-aws-three-tier) | Five AWS mock tests including private origin, signed requests, HTTPS and cache TTLs. | Real CDN delivery and explicit cost approval. |
+| [Jenkins](https://github.com/bckish/devsecops-eks-jenkins-argocd) | Actual isolated Jenkins pipeline audited, tested, built and archived the React frontend. | Remote SCM triggers, artifact delivery, Jenkins recovery and agent isolation. |
+| [Alloy/Loki](https://github.com/bckish/elk-log-aggregation-pipeline) | Two structured synthetic log events queried; error label filter returned only the intended event. | Grafana dashboards, OpenSearch and real telemetry integration. |
+
+Next: KServe and model promotion, Karpenter and additional cost-safe infrastructure mocks, persistent volume recovery, AIOps evaluation, and integrated observability. These are still open exercises, not production or certification claims.
