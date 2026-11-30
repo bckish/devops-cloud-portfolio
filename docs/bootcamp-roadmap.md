@@ -234,3 +234,16 @@ Five phase-thirteen PRs were reviewed and merged with local tree equality verifi
 | 43 | [Kubernetes Alloy/Loki](https://github.com/bckish/elk-log-aggregation-pipeline): actual pod stdout through namespace-scoped log API; both events and one error, cross-namespace authorization denied. | Multi-node scaling, production retention and secured endpoints. |
 
 The [numbered tracker](bootcamp-coverage.md) now contains 44 local/mock, 19 partial and two open items, 21 remaining for local-equivalent portfolio completion. No paid cloud resources were deployed.
+
+## Phase fifteen — 30 November 2026
+
+All four phase-fourteen PRs were reviewed and merged; main trees matched the locally tested content. Seven numbered local-equivalent exercises were completed:
+
+| Exercises | Verified local evidence | Remaining production boundary |
+| --- | --- | --- |
+| 9, 47 | [EKS platform](https://github.com/bckish/terraform-eks-platform): six mock plans; optional bounded QA/prod node groups, encrypted root, worker identity and private endpoint; actual Kind 1.34.3→1.35.0 replacement with server API validation, persistent state equality after restart and source retained. | Real AWS nodes, CNI/private networking, in-place upgrade, multi-node drain and live cutover. |
+| 12 | [Atlas PrivateLink](https://github.com/bckish/database-migration-cicd): five mock plans, exact AWS interface endpoint association and application security-group scope, missing or insufficient network refused. | Actual AWS/Atlas APIs, service DNS, TLS and credentials. |
+| 61 | [ML metadata RDS](https://github.com/bckish/terraform-aws-three-tier): 21 mock plans, opt-in private PostgreSQL 16, encryption, managed credentials, Multi-AZ design and required TLS. | Actual RDS availability, TLS sessions, application role and failover. |
+| 62–64 | [MLflow and model GitOps](https://github.com/bckish/Fundamentals-of-MLOps): two real tracking replicas share metadata and artifact checksum across stop/rejoin; actual Argo CD reconciles tested candidate/release Git SHAs, promotes only after inference and reverts to original prediction. | Database and storage HA, production load balancing, remote registry, authentication and release governance. |
+
+The [numbered tracker](bootcamp-coverage.md) now records 51 local/mock, 13 partial and one open exercise, 14 remaining for local-equivalent portfolio completion. No paid cloud resources were deployed.

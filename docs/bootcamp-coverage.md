@@ -4,7 +4,7 @@ This is a conservative numbered portfolio tracker for the 65 exercises in the tr
 
 **Status convention:** `Local` means a runnable, tested local equivalent or mock-validated module for an explicitly module-development exercise. `Partial` means relevant evidence exists but a material requested integration or deployment step is absent. `Open` means no exercise-specific validated implementation has been recorded. Local equivalence does not substitute for actual managed-cloud service validation. All paid deployments remain out of scope.
 
-Baseline after phase twelve: 30 Local, 29 Partial, 6 Open. Phase thirteen closed seven local-equivalent exercises (10, 35–37, 44, 59, 60). Phase fourteen closes another seven (23–26, 39–40, 43), leaving **44 Local, 19 Partial, 2 Open; 21 exercises with material local/portfolio work remaining**. Cloud-specific production procedures still need separately approved validation.
+Baseline after phase fourteen: 44 Local, 19 Partial, 2 Open. Phase fifteen closes seven local-equivalent exercises (9, 12, 47, 61–64), leaving **51 Local, 13 Partial, 1 Open; 14 exercises with material local/portfolio work remaining**. Cloud-specific production procedures still need separately approved validation.
 
 | ID | Exercise | Status | Evidence or remaining gap |
 | --- | --- | --- | --- |
@@ -16,10 +16,10 @@ Baseline after phase twelve: 30 Local, 29 Partial, 6 Open. Phase thirteen closed
 | 6 | HA compute module | Local | Multi-zone bounded ASG mocked plan, not live HA. |
 | 7 | AWS load balancing | Local | Internal HTTPS ALB and targets mocked. |
 | 8 | QA/prod networking | Local | Private subnet/route and environment input checks. |
-| 9 | QA/prod EKS | Partial | [Private control-plane module](https://github.com/bckish/terraform-eks-platform); node groups and integration absent. |
+| 9 | QA/prod EKS | Local | [Private control plane and optional managed nodes](https://github.com/bckish/terraform-eks-platform); separate QA/prod capacity, encrypted root, identity and IMDSv2 mocked (phase 15). Real node registration unverified. |
 | 10 | QA/prod AWS user accounts | Local | Mocked Identity Center directory users, group/account isolation and bounded sessions (phase 13). |
 | 11 | AWS filesystem | Local | EFS module mock plus local POSIX permissions. |
-| 12 | MongoDB Atlas Terraform | Partial | [Atlas design](https://github.com/bckish/database-migration-cicd); endpoint association and complete integration missing. |
+| 12 | MongoDB Atlas Terraform | Local | [Atlas and AWS PrivateLink modules](https://github.com/bckish/database-migration-cicd); mocked interface endpoint association, private inputs, scoped ingress and IAM database user (phase 15). Live connectivity unverified. |
 | 13 | Valkey Terraform | Local | Private encrypted IAM-authenticated replication-group mock. |
 | 14 | RDS MySQL Terraform | Local | Private encrypted multi-AZ RDS mock. |
 | 15 | Registry integrated with K8s | Partial | ECR mock and local OCI publishing; workload authentication/pull integration gap. |
@@ -54,7 +54,7 @@ Baseline after phase twelve: 30 Local, 29 Partial, 6 Open. Phase thirteen closed
 | 44 | Serverless OpenSearch Terraform | Local | Mocked private encrypted collection/VPC endpoint/role policy (phase 13). |
 | 45 | AI prompts for DevOps | Partial | Fixed-case evaluator; broader safe prompt evaluation and review workflow missing. |
 | 46 | Predictive Karpenter | Partial | CRD validation, capacity simulation and HPA; real predictive scheduling absent. |
-| 47 | Kubernetes upgrade | Open | No verified exercise-specific cluster upgrade/compatibility drill. |
+| 47 | Kubernetes upgrade | Local | [Kind replacement rehearsal](https://github.com/bckish/terraform-eks-platform), v1.34.3→v1.35.0 API compatibility, persistent state restore and rollback source (phase 15); not in-place upgrade. |
 | 48 | Zero-touch K8s platform | Partial | Local GitOps drift repair and gates; integrated platform pipeline gap. |
 | 49 | Falco/Falcosidekick | Open | No verified defensive runtime alerting fixture. |
 | 50 | Kubecost | Partial | [FinOps calculations](https://github.com/bckish/aws-finops-automation); Kubecost integration absent. |
@@ -68,10 +68,10 @@ Baseline after phase twelve: 30 Local, 29 Partial, 6 Open. Phase thirteen closed
 | 58 | HA OpenSearch | Partial | Local search and mock serverless design; managed HA unverified. |
 | 59 | Kafka upgrade | Local | Real 4.2.1→4.3.2 broker and metadata upgrade, committed offsets and replay (phase 13); one broker only. |
 | 60 | RDS MySQL upgrade | Local | MySQL 8.0.46→8.4.13 logical rehearsal and managed change plan (phase 13); no RDS API. |
-| 61 | RDS for ML | Partial | General RDS module and ML metadata; dedicated ML setup gap. |
-| 62 | HA MLflow | Partial | [MLflow local registry](https://github.com/bckish/Fundamentals-of-MLOps); multi-replica storage/metadata integration absent. |
-| 63 | Python ML Argo CD | Partial | KServe actual deploy; Argo CD reconciliation missing. |
-| 64 | Python ML CI/CD | Partial | CI model verification/image build; no connected CD. |
+| 61 | RDS for ML | Local | [Dedicated PostgreSQL ML metadata module](https://github.com/bckish/terraform-aws-three-tier); private encrypted Multi-AZ, TLS and managed credentials mocked (phase 15); live RDS unverified. |
+| 62 | HA MLflow | Local | [Two real MLflow replicas](https://github.com/bckish/Fundamentals-of-MLOps) share PostgreSQL and local artifact storage; replica stop/rejoin preserved run and hash (phase 15). Database/storage HA unverified. |
+| 63 | Python ML Argo CD | Local | [Actual Argo CD](https://github.com/bckish/Fundamentals-of-MLOps) reconciled two model revisions under Restricted admission and restored original inference on Git revert (phase 15). |
+| 64 | Python ML CI/CD | Local | [Connected runner-local CI/CD](https://github.com/bckish/Fundamentals-of-MLOps): build tests, candidate inference gate, exact Git revision promotion and rollback (phase 15). No remote registry. |
 | 65 | Live model telemetry | Local | Prometheus drift windows and alert/resolution exercise. |
 
 The next focused batch should address local-only gaps such as #47, #49–51 and #63–64, then assess each cloud-specific requirement individually without provisioning paid services. Recount by exercise ID, not number of pull requests.
