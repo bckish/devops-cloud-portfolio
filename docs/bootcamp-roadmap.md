@@ -261,3 +261,17 @@ All five phase-fifteen PRs were reviewed and merged; main trees match the locall
 | 58 | [OpenSearch HA](https://github.com/bckish/elk-log-aggregation-pipeline): three real nodes, stopped active cluster manager, new manager with two nodes and exact old/new replicated records. | Managed OpenSearch, authentication, TLS and multi-zone HA. |
 
 The [numbered exercise tracker](bootcamp-coverage.md) records 58 local/mock, six partial, one open; seven exercises remain for local-equivalent portfolio completion. No paid cloud resources were deployed.
+
+## Phase seventeen — 30 November 2026
+
+All six phase-sixteen PRs were reviewed and merged and their main trees matched the locally tested files. The final seven numbered local-equivalent exercises were verified:
+
+| Exercises | Verified local evidence | Remaining production boundary |
+| --- | --- | --- |
+| 15, 48, 52 | [Connected local platform](https://github.com/bckish/kubernetes-blue-green-delivery): source commit hook, two tested images in a TLS/basic-auth registry, denied no-secret pull, exact digest/source annotations, Restricted admission/quota, actual Argo CD and signed QA promotion, failed-build hold and drift repair. | Actual ECR, scoped short-lived identity, external triggers/protected branches, trusted production provenance and release approvals. |
+| 46 | [Predictive capacity](https://github.com/bckish/terraform-eks-platform): six unit tests, median trend 5→6, two holdout points versus naive baseline, fictional budget, actual Karpenter CRD admission and local Deployment reached six Ready pods. | Real Karpenter node provisioning, predictive production model and validated real telemetry. |
+| 49 | [Defensive Falco audit monitoring](https://github.com/bckish/elk-log-aggregation-pipeline): real 0.45.2 engine, signed audit plugin 0.18.0, Falcosidekick 2.35.1 and one matched benign event routed; two normal controls silent. | Real audit configuration, syscall/eBPF instrumentation, response policies, production alert coverage. |
+| 50 | [Kubecost](https://github.com/bckish/aws-finops-automation): real 2.8.7 chart and Prometheus, two synthetic namespaces, positive CPU/RAM/total allocation with larger requests costing more. | Cloud billing, actual pricing, longitudinal measurements and production savings. |
+| 51 | [Litmus](https://github.com/bckish/kubernetes-blue-green-delivery): actual namespaced 3.31.0 operator/runner, Pass ChaosResult, replaced only synthetic workload pod, two replicas Ready and HTTP recovered; unrelated namespace deletion denied by RBAC. | Production approval, multi-node/zone resilience and measured availability. |
+
+The [numbered tracker](bootcamp-coverage.md) now records **65 Local, zero Partial, zero Open**. All numbered exercises have verified local or mock portfolio coverage; this does not assert a bootcamp certificate, real managed-cloud deployment, production performance, or course-provider signoff. No paid cloud resources were deployed.
