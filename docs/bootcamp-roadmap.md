@@ -208,3 +208,16 @@ All five phase-eleven PRs were reviewed and merged, and the local tested trees m
 | [Distributed trace outcomes](https://github.com/bckish/devsecops-eks-jenkins-argocd) | Seven success spans across three services; five conflict spans with error status, no notification and no raw order ID; Grafana proxy returned one success/one conflict. | Ledger/fraud server instrumentation, SDKs, sampling and retention. |
 
 Next local priorities are representative operational upgrade/resilience cases, richer telemetry integration and a granular exercise-by-exercise gap audit. Paid managed services, actual cloud network and identity validation, production deployment, and completion of all 65 exercises remain explicitly unverified. No paid cloud resources were deployed.
+
+## Phase thirteen — 30 November 2026
+
+Five phase-twelve PRs were reviewed and merged; all merged trees match the locally tested content. Seven numbered local-equivalent exercises were advanced:
+
+| Exercises | Verified evidence | Remaining boundary |
+| --- | --- | --- |
+| 10 and 44 | [Terraform modules](https://github.com/bckish/terraform-aws-three-tier): 19 mocked tests, default-off QA/prod Identity Center users/group assignments and private encrypted OpenSearch Serverless endpoint and scoped role. | Actual identity directory/account, workload IAM, AWS connectivity, managed services and cost. |
+| 35–37 | [Language rollouts](https://github.com/bckish/kubernetes-blue-green-delivery): real Node/Go/Spring Boot v1→v2→v1 active/preview and controller status verified independently. | Production traffic, actual business endpoints, automated analysis and HA. |
+| 59 | [Kafka upgrade](https://github.com/bckish/kafka-cluster-infrastructure): 4.2.1 to 4.3.2, retained old metadata until validated, finalized and verified four records and consumer offset continuity. | Multi-broker rolling upgrade, AWS MSK and production rollback. |
+| 60 | [MySQL upgrade](https://github.com/bckish/database-migration-cicd): 8.0.46 to 8.4.13 logical restore with rows, checksums and constraints intact; source unchanged; managed RDS change plan documented. | Actual managed upgrade, prechecks, downtime and post-cutover reconciliation. |
+
+The [numbered exercise coverage tracker](bootcamp-coverage.md) records the conservative status of all 65 items: 37 local/mock, 26 partial, two open, 28 remaining for local-equivalent portfolio completion. This is not a claim of cloud production or course completion. No paid cloud resources were deployed.
