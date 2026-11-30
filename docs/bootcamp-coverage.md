@@ -4,7 +4,7 @@ This is a conservative numbered portfolio tracker for the 65 exercises in the tr
 
 **Status convention:** `Local` means a runnable, tested local equivalent or mock-validated module for an explicitly module-development exercise. `Partial` means relevant evidence exists but a material requested integration or deployment step is absent. `Open` means no exercise-specific validated implementation has been recorded. Local equivalence does not substitute for actual managed-cloud service validation. All paid deployments remain out of scope.
 
-Baseline after phase twelve: 30 Local, 29 Partial, 6 Open. Phase thirteen closes seven local-equivalent exercises (10, 35–37, 44, 59, 60), leaving **37 Local, 26 Partial, 2 Open; 28 exercises with material local/portfolio work remaining**. The managed RDS and multi-broker Kafka production procedures still need separately approved validation.
+Baseline after phase twelve: 30 Local, 29 Partial, 6 Open. Phase thirteen closed seven local-equivalent exercises (10, 35–37, 44, 59, 60). Phase fourteen closes another seven (23–26, 39–40, 43), leaving **44 Local, 19 Partial, 2 Open; 21 exercises with material local/portfolio work remaining**. Cloud-specific production procedures still need separately approved validation.
 
 | ID | Exercise | Status | Evidence or remaining gap |
 | --- | --- | --- | --- |
@@ -30,10 +30,10 @@ Baseline after phase twelve: 30 Local, 29 Partial, 6 Open. Phase thirteen closes
 | 20 | Node GitHub Actions | Local | FinTech notification tests/build in CI. |
 | 21 | Spring GitHub Actions | Local | Java Maven/build verification workflow. |
 | 22 | Go GitHub Actions | Local | Go tests/build workflow. |
-| 23 | QA/stage/prod CD | Partial | [Argo/Flux](https://github.com/bckish/kubernetes-blue-green-delivery) staged ConfigMap; real app promotion integration missing. |
-| 24 | Node DevSecOps Argo CD | Partial | Container CI and local GitOps fixtures; independent end-to-end app flow missing. |
-| 25 | Spring DevSecOps Argo CD | Partial | Java CI/deploy; end-to-end language-specific GitOps missing. |
-| 26 | Go DevSecOps Argo CD | Partial | Go CI/deploy; end-to-end language-specific GitOps missing. |
+| 23 | QA/stage/prod CD | Local | [Actual Argo CD](https://github.com/bckish/kubernetes-blue-green-delivery): ordered signed promotion of 12 applications, exact SHA, later environments held (phase 14). |
+| 24 | Node DevSecOps Argo CD | Local | Independent Node release images, CI, Restricted admission and actual signed local GitOps promotion (phase 14). |
+| 25 | Spring DevSecOps Argo CD | Local | Independent Spring Boot release images, CI, Restricted admission and actual signed local GitOps promotion (phase 14). |
+| 26 | Go DevSecOps Argo CD | Local | Independent Go release images, CI, Restricted admission and actual signed local GitOps promotion (phase 14). |
 | 27 | IaC DevSecOps CI | Local | [OPA plan policy](https://github.com/bckish/terraform-policy-as-code) and mocked validation. |
 | 28 | Jenkins backups | Local | Cold backup/restore lab with archived artifact identity. |
 | 29 | Docker housekeeping | Local | [Scoped dry-run and apply](https://github.com/bckish/ansible-infrastructure-automation), fixture-only. |
@@ -46,11 +46,11 @@ Baseline after phase twelve: 30 Local, 29 Partial, 6 Open. Phase thirteen closes
 | 36 | Spring Argo Rollouts | Local | Two real Spring Boot release images, active/preview promotion and rollback (phase 13). |
 | 37 | Go Argo Rollouts | Local | Two real Go release images, active/preview promotion and rollback (phase 13). |
 | 38 | Vault secrets management | Local | [Actual local Vault Kubernetes authentication](https://github.com/bckish/eks-rbac-least-privilege), denied identities. |
-| 39 | Prometheus/Grafana | Partial | App metrics/trace dashboards; server and DB exporters/integration missing. |
-| 40 | Fluentd/OpenSearch logging | Partial | [OpenSearch and Filebeat examples](https://github.com/bckish/elk-log-aggregation-pipeline); Fluentd-to-OpenSearch pipeline missing. |
+| 39 | Prometheus/Grafana | Local | [Actual three-target monitoring](https://github.com/bckish/go-eks-github-actions-helm), Linux fixture, PostgreSQL exporter and Go counters via Grafana proxy (phase 14). |
+| 40 | Fluentd/OpenSearch logging | Local | [Actual Fluentd input/output](https://github.com/bckish/elk-log-aggregation-pipeline), four deliveries produce three unique documents (phase 14). |
 | 41 | Calico and network policy | Local | Actual allowed/denied local traffic. |
 | 42 | K8sGPT AIOps | Local | [Actual read-only local K8sGPT/Ollama](https://github.com/bckish/k8sgpt-ollama-cluster-triage) synthetic diagnosis; not production. |
-| 43 | Kubernetes Alloy/Loki | Partial | Local synthetic file tail and Loki query; Kubernetes integration missing. |
+| 43 | Kubernetes Alloy/Loki | Local | Actual namespace-scoped K8s API log collection from synthetic workload stdout, two Loki events and one error (phase 14). |
 | 44 | Serverless OpenSearch Terraform | Local | Mocked private encrypted collection/VPC endpoint/role policy (phase 13). |
 | 45 | AI prompts for DevOps | Partial | Fixed-case evaluator; broader safe prompt evaluation and review workflow missing. |
 | 46 | Predictive Karpenter | Partial | CRD validation, capacity simulation and HPA; real predictive scheduling absent. |
@@ -74,4 +74,4 @@ Baseline after phase twelve: 30 Local, 29 Partial, 6 Open. Phase thirteen closes
 | 64 | Python ML CI/CD | Partial | CI model verification/image build; no connected CD. |
 | 65 | Live model telemetry | Local | Prometheus drift windows and alert/resolution exercise. |
 
-The next focused batch should address local-only gaps such as #23–26, #39–40, #43, #47, #49–51 and #63–64, then assess each cloud-specific requirement individually without provisioning paid services. Recount by exercise ID, not number of pull requests.
+The next focused batch should address local-only gaps such as #47, #49–51 and #63–64, then assess each cloud-specific requirement individually without provisioning paid services. Recount by exercise ID, not number of pull requests.

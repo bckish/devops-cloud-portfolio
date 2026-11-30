@@ -221,3 +221,16 @@ Five phase-twelve PRs were reviewed and merged; all merged trees match the local
 | 60 | [MySQL upgrade](https://github.com/bckish/database-migration-cicd): 8.0.46 to 8.4.13 logical restore with rows, checksums and constraints intact; source unchanged; managed RDS change plan documented. | Actual managed upgrade, prechecks, downtime and post-cutover reconciliation. |
 
 The [numbered exercise coverage tracker](bootcamp-coverage.md) records the conservative status of all 65 items: 37 local/mock, 26 partial, two open, 28 remaining for local-equivalent portfolio completion. This is not a claim of cloud production or course completion. No paid cloud resources were deployed.
+
+## Phase fourteen — 30 November 2026
+
+Five phase-thirteen PRs were reviewed and merged with local tree equality verified. Seven numbered local-equivalent exercises were completed:
+
+| Exercises | Verified local evidence | Remaining production boundary |
+| --- | --- | --- |
+| 23–26 | [Application GitOps](https://github.com/bckish/kubernetes-blue-green-delivery): six language images, twelve actual Argo CD Applications, ordered QA/stage/prod exact revision and signed local gates, skipped/absent approval denied and drift repaired. | Real protected environments, remote signed registry artifacts and actual business services. |
+| 39 | [Integrated metrics](https://github.com/bckish/go-eks-github-actions-helm): Linux fixture CPU/memory, PostgreSQL exporter with non-superuser role and Go counters all returned by Grafana's Prometheus proxy. | Production host/database metrics, access controls and SLOs. |
+| 40 | [Fluentd/OpenSearch](https://github.com/bckish/elk-log-aggregation-pipeline): actual HTTP input and output plugin, four deliveries yielded three unique indexed documents. | TLS/authentication, durable buffers and live data. |
+| 43 | [Kubernetes Alloy/Loki](https://github.com/bckish/elk-log-aggregation-pipeline): actual pod stdout through namespace-scoped log API; both events and one error, cross-namespace authorization denied. | Multi-node scaling, production retention and secured endpoints. |
+
+The [numbered tracker](bootcamp-coverage.md) now contains 44 local/mock, 19 partial and two open items, 21 remaining for local-equivalent portfolio completion. No paid cloud resources were deployed.
