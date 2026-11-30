@@ -154,3 +154,18 @@ The seven phase-seven PRs were merged. Six new repository improvements have been
 | [Environment-specific EKS](https://github.com/bckish/terraform-eks-platform) | Three independent dev/QA/prod mocked private control-plane plans and six distinct fictional subnet IDs. | Actual account/remote-state isolation and AWS network validation. |
 
 Further priorities include dedicated managed Atlas/IAM designs, application telemetry across the integrated checkout, automated approval/promotion across environments, real infrastructure and broader failure-case exercises only if separately approved. No paid cloud deployment or production performance claim was made.
+
+## Phase nine — 30 November 2026
+
+Seven phase-eight PRs were merged. Six further repository improvements were verified locally:
+
+| Project | Verified evidence | Remaining boundary |
+| --- | --- | --- |
+| [Atlas design](https://github.com/bckish/database-migration-cicd) | Three provider mock tests: default-off project/replica set, backup, Atlas-side PrivateLink and scoped IAM database user. | Actual AWS endpoint association, TLS and paid Atlas validation. |
+| [FinTech telemetry and outages](https://github.com/bckish/devsecops-eks-jenkins-argocd) | Actual notification outage/recovery, exact gateway/fraud Prometheus counts and alert; Kafka outage preserved pending durable event and replay succeeded. | Distributed tracing, production alerting, multi-relay and Kubernetes deployment. |
+| [AIOps evaluation](https://github.com/bckish/k8sgpt-ollama-cluster-triage) | Six unit tests; local fixed-case baseline 6/6, small model 3/6, highlighting limitations. | Larger representative evaluation and human-reviewed production operations. |
+| [Release promotion](https://github.com/bckish/kubernetes-blue-green-delivery) | Three local Git tests: exact SHA/digest staged across dev/QA/prod; missing approval and stale/failed test evidence refused. | Actual protected GitHub environment and GitOps promotion identity. |
+| [MongoDB recovery](https://github.com/bckish/aws-disaster-recovery-backup-automation) | Two documents restored into independent local instance with matching content, archive digest, index and validator. | Live database consistency and off-site storage. |
+| [Shared storage](https://github.com/bckish/terraform-aws-three-tier) | Separate non-root writer and reader matched file checksum; unrelated UID denied. | Actual network EFS/RWX and IAM/TLS. |
+
+Further priorities include multi-environment GitOps reconciliation, durable checkout deployment on Kubernetes, application dashboards/traces and production-grade release provenance. The roadmap remains an evidence log, not a claim of completion of all 65 exercises or real infrastructure deployment.
