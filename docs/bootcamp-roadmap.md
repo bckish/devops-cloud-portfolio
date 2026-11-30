@@ -139,3 +139,18 @@ Seven phase-six PRs were merged. Six further repository improvements were locall
 | [Pod resilience](https://github.com/bckish/kubernetes-blue-green-delivery) | Deleted one disposable active pod; replacement became Ready and 45/45 sampled requests stayed blue. | Wider failure cases and continuous availability measurement. |
 
 Remaining priorities include environment-specific compute and load balancing designs, MongoDB Atlas/EFS/managed service variants, cross-project FinTech integration and real telemetry validation. The 65-exercise roadmap records verified milestones, not a claim of full completion or production outcomes.
+
+## Phase eight — 30 November 2026
+
+The seven phase-seven PRs were merged. Six new repository improvements have been locally verified:
+
+| Project | Verified evidence | Remaining boundary |
+| --- | --- | --- |
+| [Private compute/ALB and EFS](https://github.com/bckish/terraform-aws-three-tier) | Fourteen mocked AWS tests; default-off private compute, QA/prod capacity, HTTPS, encrypted disks and EFS access point. | Real AMI, certificate, IAM, TLS mount and AWS availability. |
+| [MongoDB](https://github.com/bckish/database-migration-cicd) | Real local MongoDB authentication, scoped user, schema/index rejection and durable restart. | Atlas, replica sets, TLS and backup. |
+| [FinTech outbox integration](https://github.com/bckish/devsecops-eks-jenkins-argocd) | Existing checkout gateway retained a synthetic payment after restart; conflict rejected; two Kafka deliveries yielded one projected ledger row. | Production architecture, base Kubernetes integration and concurrent workers. |
+| [Policy gate](https://github.com/bckish/terraform-policy-as-code) | Five OPA tests; actual generated private mock plan accepted and intentionally unsafe mock plan denied for two reasons. | Real multi-module plans, policy exceptions and production governance. |
+| [Packer and Ansible](https://github.com/bckish/ansible-infrastructure-automation) | Real Docker image baked locally, second Ansible run zero changes, non-root/read-only runtime and health response checked. | EC2 AMI, registry provenance and production configuration. |
+| [Environment-specific EKS](https://github.com/bckish/terraform-eks-platform) | Three independent dev/QA/prod mocked private control-plane plans and six distinct fictional subnet IDs. | Actual account/remote-state isolation and AWS network validation. |
+
+Further priorities include dedicated managed Atlas/IAM designs, application telemetry across the integrated checkout, automated approval/promotion across environments, real infrastructure and broader failure-case exercises only if separately approved. No paid cloud deployment or production performance claim was made.
