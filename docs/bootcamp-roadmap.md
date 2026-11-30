@@ -182,3 +182,16 @@ Seven phase-nine PRs were merged. The following independent additions have repea
 | [Supply-chain evidence](https://github.com/bckish/container-security-scanning-pipeline) | ARM64 inventory of 34 packages by pinned Syft, independent digest verification and hardened runtime health; strict Trivy high/critical gate passed with zero findings after minimal-runtime remediation. | Signed provenance, policy verification in deployment and ongoing database-dependent scanning. |
 
 The next unfinished local work is trusted release signing and verification, exercise-specific coverage for remaining operational variants, and expanding representative telemetry and failure drills. Managed AWS/Atlas services, actual account isolation, hosted CDN, real-world performance figures and production deployments remain explicitly unverified. No paid cloud resources were used.
+
+## Phase eleven — 30 November 2026
+
+Four phase-ten PRs were reviewed and merged; local trees were compared with the merged main branches. Four additional implementation exercises were verified locally:
+
+| Project | Verified evidence | Remaining boundary |
+| --- | --- | --- |
+| [Signed container evidence](https://github.com/bckish/container-security-scanning-pipeline) | Actual local ECDSA signature and image/SBOM checks; wrong key, altered JSON, altered SBOM and substituted archive refused; 34 packages inventoried. | Independently managed production trust anchor, key custody, identity and attestation policy. |
+| [Docker housekeeping](https://github.com/bckish/ansible-infrastructure-automation) | Dry-run preserved four fixtures; scoped apply removed exactly one exited container; running, unlabeled and mounted fixtures and volume remained; second apply no-op. | Approved retention policies and wider operational automation. |
+| [Model drift telemetry](https://github.com/bckish/Fundamentals-of-MLOps) | Seven unit tests; actual API and Prometheus saw 600 synthetic rows, 24 valid batches, one rejected batch, amount-only advisory drift alert then resolution. | Representative model data, calibration, distributed metrics and production decisions. |
+| [Helm OCI publishing](https://github.com/bckish/helm-chart-publishing) | Both inherited charts published to a loopback-only registry, manifest and chart digests checked, pulled by digest, byte-identical and rendered identically; absent digest rejected. | Authenticated registry, production release signing and deployment. |
+
+Remaining local priorities include authenticated workload identity, more representative failure/recovery and upgrade exercises, distributed service instrumentation and evidence-linked release approvals. Actual cloud service deployments, performance claims and course completion are still unverified. No paid cloud resources were deployed.
