@@ -247,3 +247,17 @@ All four phase-fourteen PRs were reviewed and merged; main trees matched the loc
 | 62–64 | [MLflow and model GitOps](https://github.com/bckish/Fundamentals-of-MLOps): two real tracking replicas share metadata and artifact checksum across stop/rejoin; actual Argo CD reconciles tested candidate/release Git SHAs, promotes only after inference and reverts to original prediction. | Database and storage HA, production load balancing, remote registry, authentication and release governance. |
 
 The [numbered tracker](bootcamp-coverage.md) now records 51 local/mock, 13 partial and one open exercise, 14 remaining for local-equivalent portfolio completion. No paid cloud resources were deployed.
+
+## Phase sixteen — 30 November 2026
+
+All five phase-fifteen PRs were reviewed and merged; main trees match the locally tested content. Seven more exercises were verified:
+
+| Exercises | Verified local evidence | Remaining production boundary |
+| --- | --- | --- |
+| 34 | [React edge cache](https://github.com/bckish/devsecops-eks-jenkins-argocd): two real independent NGINX edges, exact cached asset hashes, credential/HTML/API bypass, 404 not cached and warm assets remain available after origin stop. | CloudFront, geographic distribution, certificate and latency validation. |
+| 45 | [Prompt review](https://github.com/bckish/k8sgpt-ollama-cluster-triage): ten unit tests, twelve fixed scenarios, actual local model zero-shot and structured variants each classified 3/12, all require review; no automatic actions. | Representative evaluation, model quality and authenticated human governance. |
+| 54–56 | [Database replicas](https://github.com/bckish/database-migration-cicd): MySQL GTID exact-set replication/manual promotion; authenticated three-member MongoDB majority-write election; authenticated Valkey acknowledged replication/manual promotion. | Managed RDS, Atlas and ElastiCache, production TLS, fencing and cross-zone failure. |
+| 57 | [Kafka HA](https://github.com/bckish/kafka-cluster-infrastructure): three real KRaft nodes, RF=3 / min ISR=2, leader stopped and new leader accepted acknowledged write; exact three records. | Managed MSK, authenticated networking, multi-zone recovery. |
+| 58 | [OpenSearch HA](https://github.com/bckish/elk-log-aggregation-pipeline): three real nodes, stopped active cluster manager, new manager with two nodes and exact old/new replicated records. | Managed OpenSearch, authentication, TLS and multi-zone HA. |
+
+The [numbered exercise tracker](bootcamp-coverage.md) records 58 local/mock, six partial, one open; seven exercises remain for local-equivalent portfolio completion. No paid cloud resources were deployed.

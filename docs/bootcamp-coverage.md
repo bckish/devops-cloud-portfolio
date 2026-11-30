@@ -4,7 +4,7 @@ This is a conservative numbered portfolio tracker for the 65 exercises in the tr
 
 **Status convention:** `Local` means a runnable, tested local equivalent or mock-validated module for an explicitly module-development exercise. `Partial` means relevant evidence exists but a material requested integration or deployment step is absent. `Open` means no exercise-specific validated implementation has been recorded. Local equivalence does not substitute for actual managed-cloud service validation. All paid deployments remain out of scope.
 
-Baseline after phase fourteen: 44 Local, 19 Partial, 2 Open. Phase fifteen closes seven local-equivalent exercises (9, 12, 47, 61–64), leaving **51 Local, 13 Partial, 1 Open; 14 exercises with material local/portfolio work remaining**. Cloud-specific production procedures still need separately approved validation.
+Baseline after phase fifteen: 51 Local, 13 Partial, 1 Open. Phase sixteen closes seven local-equivalent exercises (34, 45, 54–58), leaving **58 Local, 6 Partial, 1 Open; 7 exercises with material local/portfolio work remaining**. Cloud-specific production procedures still need separately approved validation.
 
 | ID | Exercise | Status | Evidence or remaining gap |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Baseline after phase fourteen: 44 Local, 19 Partial, 2 Open. Phase fifteen close
 | 31 | Node on Kubernetes | Local | Actual notification Deployment in Kind. |
 | 32 | Spring on Kubernetes | Local | Actual ledger Deployment in Kind. |
 | 33 | Go on Kubernetes | Local | Actual Go service Helm/Kind deployment. |
-| 34 | React/TypeScript CDN | Partial | Frontend build/browser and mock CloudFront; real CDN validation unapproved. |
+| 34 | React/TypeScript CDN | Local | [Two actual local edge caches](https://github.com/bckish/devsecops-eks-jenkins-argocd); hashed assets MISS/HIT, bypass and origin-stop continuity (phase 16); CloudFront unverified. |
 | 35 | Node Argo Rollouts | Local | Two real Node release images, active/preview promotion and rollback (phase 13). |
 | 36 | Spring Argo Rollouts | Local | Two real Spring Boot release images, active/preview promotion and rollback (phase 13). |
 | 37 | Go Argo Rollouts | Local | Two real Go release images, active/preview promotion and rollback (phase 13). |
@@ -52,7 +52,7 @@ Baseline after phase fourteen: 44 Local, 19 Partial, 2 Open. Phase fifteen close
 | 42 | K8sGPT AIOps | Local | [Actual read-only local K8sGPT/Ollama](https://github.com/bckish/k8sgpt-ollama-cluster-triage) synthetic diagnosis; not production. |
 | 43 | Kubernetes Alloy/Loki | Local | Actual namespace-scoped K8s API log collection from synthetic workload stdout, two Loki events and one error (phase 14). |
 | 44 | Serverless OpenSearch Terraform | Local | Mocked private encrypted collection/VPC endpoint/role policy (phase 13). |
-| 45 | AI prompts for DevOps | Partial | Fixed-case evaluator; broader safe prompt evaluation and review workflow missing. |
+| 45 | AI prompts for DevOps | Local | [Read-only prompt comparison](https://github.com/bckish/k8sgpt-ollama-cluster-triage); twelve synthetic cases, both local-model variants 3/12, all results require human review (phase 16). No automatic actions. |
 | 46 | Predictive Karpenter | Partial | CRD validation, capacity simulation and HPA; real predictive scheduling absent. |
 | 47 | Kubernetes upgrade | Local | [Kind replacement rehearsal](https://github.com/bckish/terraform-eks-platform), v1.34.3→v1.35.0 API compatibility, persistent state restore and rollback source (phase 15); not in-place upgrade. |
 | 48 | Zero-touch K8s platform | Partial | Local GitOps drift repair and gates; integrated platform pipeline gap. |
@@ -61,11 +61,11 @@ Baseline after phase fourteen: 44 Local, 19 Partial, 2 Open. Phase fifteen close
 | 51 | LitmusChaos | Partial | Pod replacement drill; named controller integration missing. |
 | 52 | Zero-touch CI/CD | Partial | CI, GitOps and signed approval components; connected release pipeline gap. |
 | 53 | Velero disaster recovery | Local | [Actual local namespace and PV recovery](https://github.com/bckish/aws-disaster-recovery-backup-automation). |
-| 54 | HA RDS MySQL | Partial | Mock plan plus local SQL; actual managed service unavailable within cost constraint. |
-| 55 | HA MongoDB Atlas | Partial | Mock design + local persistence/recovery; paid cluster unverified. |
-| 56 | HA Valkey | Partial | Mock replication-group + local cache behavior; managed failover unverified. |
-| 57 | HA Kafka | Partial | Mock MSK + local single broker; multi-broker HA unverified. |
-| 58 | HA OpenSearch | Partial | Local search and mock serverless design; managed HA unverified. |
+| 54 | HA RDS MySQL | Local | [Two real local GTID servers](https://github.com/bckish/database-migration-cicd); read-only replica, exact data, manual promotion after stopping primary (phase 16). Managed RDS unverified. |
+| 55 | HA MongoDB Atlas | Local | [Three keyfile-authenticated local replicas](https://github.com/bckish/database-migration-cicd); majority records and new majority write after automatic election (phase 16). Managed Atlas unverified. |
+| 56 | HA Valkey | Local | [Authenticated primary/replica](https://github.com/bckish/database-migration-cicd); replica acknowledgment, write rejection and manual promotion (phase 16). Managed failover unverified. |
+| 57 | HA Kafka | Local | [Three actual KRaft brokers](https://github.com/bckish/kafka-cluster-infrastructure); RF=3/min ISR=2, leader stop and exact acknowledged records (phase 16). Managed MSK unverified. |
+| 58 | HA OpenSearch | Local | [Three actual OpenSearch nodes](https://github.com/bckish/elk-log-aggregation-pipeline); cluster-manager election and replicated writes on remaining nodes (phase 16). Managed HA unverified. |
 | 59 | Kafka upgrade | Local | Real 4.2.1→4.3.2 broker and metadata upgrade, committed offsets and replay (phase 13); one broker only. |
 | 60 | RDS MySQL upgrade | Local | MySQL 8.0.46→8.4.13 logical rehearsal and managed change plan (phase 13); no RDS API. |
 | 61 | RDS for ML | Local | [Dedicated PostgreSQL ML metadata module](https://github.com/bckish/terraform-aws-three-tier); private encrypted Multi-AZ, TLS and managed credentials mocked (phase 15); live RDS unverified. |
