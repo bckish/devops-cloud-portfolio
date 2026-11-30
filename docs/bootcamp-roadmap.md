@@ -195,3 +195,16 @@ Four phase-ten PRs were reviewed and merged; local trees were compared with the 
 | [Helm OCI publishing](https://github.com/bckish/helm-chart-publishing) | Both inherited charts published to a loopback-only registry, manifest and chart digests checked, pulled by digest, byte-identical and rendered identically; absent digest rejected. | Authenticated registry, production release signing and deployment. |
 
 Remaining local priorities include authenticated workload identity, more representative failure/recovery and upgrade exercises, distributed service instrumentation and evidence-linked release approvals. Actual cloud service deployments, performance claims and course completion are still unverified. No paid cloud resources were deployed.
+
+## Phase twelve — 30 November 2026
+
+All five phase-eleven PRs were reviewed and merged, and the local tested trees matched the merged main branches. Four additional local exercises were verified:
+
+| Project | Verified evidence | Remaining boundary |
+| --- | --- | --- |
+| [Kubernetes workload identity](https://github.com/bckish/eks-rbac-least-privilege) | Actual Vault TokenReview in Kind: projected audience-bound account read one permitted value, unrelated read/write, service account, namespace and audience denied; policy rotation/revocation repeated. | Real EKS IAM, Vault TLS/HA and persistent audit. |
+| [PostgreSQL upgrade](https://github.com/bckish/database-migration-cicd) | Real 16.16→18.7 logical dump/restore of two rows, three Flyway history checksums, index and constraint, sequence and source unchanged. | Live writes, downtime, replication and managed RDS upgrades. |
+| [Signed release approval](https://github.com/bckish/kubernetes-blue-green-delivery) | Six local tests; independent ECDSA signatures, SHA/digest and expiry bound to stage; stale, tampered, unrelated and same-key evidence refused. | Real organization identity, protected environments, production signing custody. |
+| [Distributed trace outcomes](https://github.com/bckish/devsecops-eks-jenkins-argocd) | Seven success spans across three services; five conflict spans with error status, no notification and no raw order ID; Grafana proxy returned one success/one conflict. | Ledger/fraud server instrumentation, SDKs, sampling and retention. |
+
+Next local priorities are representative operational upgrade/resilience cases, richer telemetry integration and a granular exercise-by-exercise gap audit. Paid managed services, actual cloud network and identity validation, production deployment, and completion of all 65 exercises remain explicitly unverified. No paid cloud resources were deployed.
