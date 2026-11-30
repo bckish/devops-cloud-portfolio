@@ -169,3 +169,16 @@ Seven phase-eight PRs were merged. Six further repository improvements were veri
 | [Shared storage](https://github.com/bckish/terraform-aws-three-tier) | Separate non-root writer and reader matched file checksum; unrelated UID denied. | Actual network EFS/RWX and IAM/TLS. |
 
 Further priorities include multi-environment GitOps reconciliation, durable checkout deployment on Kubernetes, application dashboards/traces and production-grade release provenance. The roadmap remains an evidence log, not a claim of completion of all 65 exercises or real infrastructure deployment.
+
+## Phase ten — 30 November 2026
+
+Seven phase-nine PRs were merged. The following independent additions have repeatable local evidence:
+
+| Project | Verified evidence | Remaining boundary |
+| --- | --- | --- |
+| [Durable checkout Kubernetes](https://github.com/bckish/devsecops-eks-jenkins-argocd) | Kind v1.34.3, three Bound PVCs, idempotent checkout after payment replacement, Kafka outage and one projected ledger row from two deliveries. | Multi-node failure, broker HA, continuous workers and production database. |
+| [Application observability](https://github.com/bckish/devsecops-eks-jenkins-argocd) | Real Jaeger v3 API returned six correlated spans; Grafana provisioned three panels and queried one successful checkout through Prometheus. | Full SDK instrumentation, tracing across every service, durable telemetry and SLOs. |
+| [Multi-environment GitOps](https://github.com/bckish/kubernetes-blue-green-delivery) | Actual Argo CD and Flux reconciled one candidate Git revision to separate dev/QA/prod fixtures, preserved promotion order and repaired drift. | Signed artifacts, authenticated approvals and actual protected environments. |
+| [Supply-chain evidence](https://github.com/bckish/container-security-scanning-pipeline) | ARM64 inventory of 34 packages by pinned Syft, independent digest verification and hardened runtime health; strict Trivy high/critical gate passed with zero findings after minimal-runtime remediation. | Signed provenance, policy verification in deployment and ongoing database-dependent scanning. |
+
+The next unfinished local work is trusted release signing and verification, exercise-specific coverage for remaining operational variants, and expanding representative telemetry and failure drills. Managed AWS/Atlas services, actual account isolation, hosted CDN, real-world performance figures and production deployments remain explicitly unverified. No paid cloud resources were used.
