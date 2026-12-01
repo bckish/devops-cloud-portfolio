@@ -4,7 +4,7 @@ This is a conservative numbered portfolio tracker for the 65 exercises in the tr
 
 **Status convention:** `Local` means a runnable, tested local equivalent or mock-validated module for an explicitly module-development exercise. `Partial` means relevant evidence exists but a material requested integration or deployment step is absent. `Open` means no exercise-specific validated implementation has been recorded. Local equivalence does not substitute for actual managed-cloud service validation. All paid deployments remain out of scope.
 
-Baseline after phase fifteen: 51 Local, 13 Partial, 1 Open. Phase sixteen closes seven local-equivalent exercises (34, 45, 54–58), leaving **58 Local, 6 Partial, 1 Open; 7 exercises with material local/portfolio work remaining**. Cloud-specific production procedures still need separately approved validation.
+Baseline after phase sixteen: 58 Local, 6 Partial, 1 Open. Phase seventeen closes the final seven local-equivalent exercises (15, 46, 48–52), leaving **65 Local, 0 Partial, 0 Open; all 65 numbered exercises have local-equivalent portfolio coverage**. Cloud-specific production procedures, controller behavior not exercised locally, and certification still require separate evidence and approval.
 
 | ID | Exercise | Status | Evidence or remaining gap |
 | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ Baseline after phase fifteen: 51 Local, 13 Partial, 1 Open. Phase sixteen closes
 | 12 | MongoDB Atlas Terraform | Local | [Atlas and AWS PrivateLink modules](https://github.com/bckish/database-migration-cicd); mocked interface endpoint association, private inputs, scoped ingress and IAM database user (phase 15). Live connectivity unverified. |
 | 13 | Valkey Terraform | Local | Private encrypted IAM-authenticated replication-group mock. |
 | 14 | RDS MySQL Terraform | Local | Private encrypted multi-AZ RDS mock. |
-| 15 | Registry integrated with K8s | Partial | ECR mock and local OCI publishing; workload authentication/pull integration gap. |
+| 15 | Registry integrated with K8s | Local | [Actual TLS/authenticated local registry with Kubernetes](https://github.com/bckish/kubernetes-blue-green-delivery); no-secret pull denied, imagePullSecret and digest-pinned images served (phase 17); ECR unverified. |
 | 16 | MSK Terraform | Local | Private TLS/IAM two-broker module mock. |
 | 17 | Node.js Docker | Local | Containerized notification microservice and checkout smoke. |
 | 18 | Spring Boot Docker | Local | [Java ledger](https://github.com/bckish/java-cicd-kubernetes) image and HTTP checks. |
@@ -53,13 +53,13 @@ Baseline after phase fifteen: 51 Local, 13 Partial, 1 Open. Phase sixteen closes
 | 43 | Kubernetes Alloy/Loki | Local | Actual namespace-scoped K8s API log collection from synthetic workload stdout, two Loki events and one error (phase 14). |
 | 44 | Serverless OpenSearch Terraform | Local | Mocked private encrypted collection/VPC endpoint/role policy (phase 13). |
 | 45 | AI prompts for DevOps | Local | [Read-only prompt comparison](https://github.com/bckish/k8sgpt-ollama-cluster-triage); twelve synthetic cases, both local-model variants 3/12, all results require human review (phase 16). No automatic actions. |
-| 46 | Predictive Karpenter | Partial | CRD validation, capacity simulation and HPA; real predictive scheduling absent. |
+| 46 | Predictive Karpenter | Local | [Bounded predictive planner](https://github.com/bckish/terraform-eks-platform); backtest, fictional budget and actual disposable replica scale 5→6 plus Karpenter CRD validation (phase 17); real cloud scheduling unverified. |
 | 47 | Kubernetes upgrade | Local | [Kind replacement rehearsal](https://github.com/bckish/terraform-eks-platform), v1.34.3→v1.35.0 API compatibility, persistent state restore and rollback source (phase 15); not in-place upgrade. |
-| 48 | Zero-touch K8s platform | Partial | Local GitOps drift repair and gates; integrated platform pipeline gap. |
-| 49 | Falco/Falcosidekick | Open | No verified defensive runtime alerting fixture. |
-| 50 | Kubecost | Partial | [FinOps calculations](https://github.com/bckish/aws-finops-automation); Kubecost integration absent. |
-| 51 | LitmusChaos | Partial | Pod replacement drill; named controller integration missing. |
-| 52 | Zero-touch CI/CD | Partial | CI, GitOps and signed approval components; connected release pipeline gap. |
+| 48 | Zero-touch K8s platform | Local | [Connected source-to-GitOps local platform](https://github.com/bckish/kubernetes-blue-green-delivery); exact tested source and registry digest, Restricted workloads, quota, actual Argo CD and drift repair (phase 17). |
+| 49 | Falco/Falcosidekick | Local | [Actual userspace Falco audit plugin and Falcosidekick](https://github.com/bckish/elk-log-aggregation-pipeline); one benign configuration review alert, two normal controls silent (phase 17); kernel syscall capture not tested. |
+| 50 | Kubecost | Local | [Actual Kubecost 2.8.7 allocation API](https://github.com/bckish/aws-finops-automation); two synthetic namespaces with higher requests producing higher CPU/RAM/total cost (phase 17); no billing account. |
+| 51 | LitmusChaos | Local | [Actual namespaced Litmus controller](https://github.com/bckish/kubernetes-blue-green-delivery); Pass verdict, synthetic pod replacement and HTTP/replica recovery, no cross-namespace permission (phase 17). |
+| 52 | Zero-touch CI/CD | Local | [Connected source hook/build/test/registry/GitOps](https://github.com/bckish/kubernetes-blue-green-delivery); failed build held, exact signed QA promotion, Argo CD reconciliation (phase 17). No production trigger or credentials. |
 | 53 | Velero disaster recovery | Local | [Actual local namespace and PV recovery](https://github.com/bckish/aws-disaster-recovery-backup-automation). |
 | 54 | HA RDS MySQL | Local | [Two real local GTID servers](https://github.com/bckish/database-migration-cicd); read-only replica, exact data, manual promotion after stopping primary (phase 16). Managed RDS unverified. |
 | 55 | HA MongoDB Atlas | Local | [Three keyfile-authenticated local replicas](https://github.com/bckish/database-migration-cicd); majority records and new majority write after automatic election (phase 16). Managed Atlas unverified. |
