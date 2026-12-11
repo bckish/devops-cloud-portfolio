@@ -2,7 +2,7 @@
 
 Independent, reproducible engineering projects focused on Kubernetes, infrastructure as code, GitOps, observability, reliability and ML operations. Built to demonstrate implementation and operational judgment, including what was tested and what remains unverified.
 
-[GitHub profile](https://github.com/bckish) · [Portfolio website](https://bckish.github.io/devops-cloud-portfolio/) · [LinkedIn](https://www.linkedin.com/in/kishorebillu/) · [Contact](mailto:bckishore21@gmail.com)
+[GitHub profile](https://github.com/bckish) · [Portfolio website](https://bckish.github.io/) · [LinkedIn](https://www.linkedin.com/in/kishorebillu/) · [Contact](mailto:bckishore21@gmail.com)
 
 ## FinTech capstone reconstruction
 
