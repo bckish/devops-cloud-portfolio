@@ -1,6 +1,6 @@
 # From checkout to incident review
 
-I completed the Wezva bootcamp projects and later reconstructed these examples independently. The public repositories below provide related code and earlier experiments. The new integration lab is private. Its results describe synthetic workloads and mock plans.
+I completed the Wezva bootcamp projects and later reconstructed these examples independently. The public repositories below provide related code and earlier experiments. The [FinTech capstone lab](https://github.com/bckish/fintech-capstone-lab) brings these exercises together. Its results describe synthetic workloads and mock plans.
 
 A checkout request crosses five services. The same fraud model also runs on its own, so the inference tests can distinguish model errors from checkout failures.
 
@@ -31,7 +31,7 @@ flowchart LR
 | 7 | MLflow and Kubeflow Pipelines | MLflow retrieved a byte-identical model. Kubeflow compiled the training and recall gate. No hosted pipeline run. | [Fundamentals-of-MLOps](https://github.com/bckish/Fundamentals-of-MLOps/tree/main/labs/synthetic-fraud) |
 | 7 | KServe and Istio | Inference API tests passed locally. Mesh authentication and authorization need in-cluster checks. | [Fundamentals-of-MLOps](https://github.com/bckish/Fundamentals-of-MLOps/tree/main/labs/synthetic-fraud) |
 | 7 | OpenTelemetry and whylogs | CI generated a whylogs profile and exported a local OpenTelemetry span. Drift tests used synthetic data. No production telemetry. | [Fundamentals-of-MLOps](https://github.com/bckish/Fundamentals-of-MLOps/tree/main/labs/synthetic-fraud) |
-| 9, 10 | AI code review and AWS data governance | A small classifier suggests review. An in-memory quarantine test isolated one object version and ignored duplicate events. No AWS changes. | Private exercise |
+| 9, 10 | AI code review and AWS data governance | A small classifier suggests review. An in-memory quarantine test isolated one object version and ignored duplicate events. No AWS changes. | [Review and governance tests](https://github.com/bckish/fintech-capstone-lab/blob/main/test_controls.py) |
 
 ## How to read the evidence
 

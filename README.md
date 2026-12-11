@@ -6,7 +6,7 @@ Independent, reproducible engineering projects focused on Kubernetes, infrastruc
 
 ## FinTech capstone reconstruction
 
-After completing the Wezva bootcamp, I rebuilt the checkout flow in a private integration lab. Five services passed a synthetic checkout test in GitHub Actions. Four environment plans passed with a mock AWS provider. [Explore all 14 areas](docs/capstones.md) · [Fraud model and tests](https://github.com/bckish/Fundamentals-of-MLOps/tree/main/labs/synthetic-fraud)
+After completing the Wezva bootcamp, I rebuilt the checkout flow in the [FinTech capstone lab](https://github.com/bckish/fintech-capstone-lab). Five services passed a synthetic checkout test in GitHub Actions. Four environment plans passed with a mock AWS provider. [Explore all 14 areas](docs/capstones.md) · [Fraud model and tests](https://github.com/bckish/Fundamentals-of-MLOps/tree/main/labs/synthetic-fraud)
 
 ## Start here: six flagship projects
 
